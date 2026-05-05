@@ -1,0 +1,29 @@
+import {
+  IsEmail,
+  IsEnum,
+  IsNotEmpty,
+  IsOptional,
+  MinLength,
+} from 'class-validator';
+
+export class UpdateUserDto {
+  @IsOptional()
+  @IsEmail({}, { message: 'Email không hợp lệ' })
+  @IsNotEmpty({ message: 'Email không được để trống' })
+  email?: string;
+
+  @IsOptional()
+  @IsNotEmpty({ message: 'Mật khẩu không được để trống' })
+  @MinLength(3, { message: 'Mật khẩu phải có ít nhất 3 ký tự' })
+  password?: string;
+
+  @IsOptional()
+  @IsEnum(['ADMIN', 'USER'], { message: 'Role phải là ADMIN hoặc USER' })
+  role?: string;
+
+  @IsOptional()
+  @IsEnum(['ACTIVE', 'BANNED'], {
+    message: 'Status phải là ACTIVE hoặc BANNED',
+  })
+  status?: string;
+}
