@@ -6,7 +6,6 @@ import { UpdateUserRepositoryInput } from './types/update-user-repository.input'
 @Injectable()
 export class UserRepository {
   constructor(private readonly prisma: PrismaService) {}
-
   async createUser(data: CreateUserRepositoryInput) {
     return await this.prisma.user.create({ data });
   }
@@ -25,8 +24,11 @@ export class UserRepository {
     });
   }
   async deleteUser(id: number) {
-    return await this.prisma.user.delete({
-      where: { id },
+    return await this.prisma.user.delete({ where: { id } });
+  }
+  async findByEmail(email: string) {
+    return await this.prisma.user.findUnique({
+      where: { email },
     });
   }
 }

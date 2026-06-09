@@ -1,29 +1,33 @@
 import {
-  IsEmail,
-  IsEnum,
   IsNotEmpty,
-  IsOptional,
+  IsEmail,
+  IsString,
   MinLength,
+  IsEnum,
+  IsOptional,
 } from 'class-validator';
-
+import { ValidationMessage } from 'src/common/constants/validation.messages';
+import { Role } from 'src/generated/prisma/client';
+import { Status } from 'src/generated/prisma/client';
 export class UpdateUserDto {
   @IsOptional()
-  @IsEmail({}, { message: 'Email không hợp lệ' })
-  @IsNotEmpty({ message: 'Email không được để trống' })
+  @IsNotEmpty({ message: ValidationMessage.EMAIL.REQUIRED })
+  @IsEmail({}, { message: ValidationMessage.EMAIL.INVALID })
   email?: string;
 
   @IsOptional()
-  @IsNotEmpty({ message: 'Mật khẩu không được để trống' })
-  @MinLength(3, { message: 'Mật khẩu phải có ít nhất 3 ký tự' })
+  @IsNotEmpty({ message: ValidationMessage.PASSWORD.REQUIRED })
+  @IsString({ message: ValidationMessage.PASSWORD.MUST_BE_STRING })
+  @MinLength(3, { message: ValidationMessage.PASSWORD.MIN_LENGTH })
   password?: string;
 
   @IsOptional()
-  @IsEnum(['ADMIN', 'USER'], { message: 'Role phải là ADMIN hoặc USER' })
+  @IsNotEmpty({ message: ValidationMessage.ROLE.REQUIRED })
+  @IsEnum(Role, { message: ValidationMessage.ROLE.INVALID })
   role?: string;
 
   @IsOptional()
-  @IsEnum(['ACTIVE', 'BANNED'], {
-    message: 'Status phải là ACTIVE hoặc BANNED',
-  })
+  @IsNotEmpty({ message: ValidationMessage.STATUS.REQUIRED })
+  @IsEnum(Status, { message: ValidationMessage.STATUS.INVALID })
   status?: string;
 }

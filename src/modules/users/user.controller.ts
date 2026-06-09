@@ -7,35 +7,45 @@ import {
   Patch,
   Post,
 } from '@nestjs/common';
-import { UserService } from './user.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
+import { CreateUserUseCase } from './use-cases/create-user.usecase';
+import { FindUserByIdUseCase } from './use-cases/find-user-by-id.usecase';
+import { UpdateUserUseCase } from './use-cases/update-user.usecase';
+import { DeleteUserUseCase } from './use-cases/delete-user.usecase';
+import { FindAllUsersUseCase } from './use-cases/find-all-users.usecase';
 
 @Controller('users')
 export class UserController {
-  constructor(private readonly userService: UserService) {}
-
+  constructor(
+    private readonly createUserUseCase: CreateUserUseCase,
+    private readonly findAllUsersUseCase: FindAllUsersUseCase,
+    private readonly findUserByIdUseCase: FindUserByIdUseCase,
+    private readonly updateUserUseCase: UpdateUserUseCase,
+    private readonly deleteUserUseCase: DeleteUserUseCase,
+  ) {}
   @Post()
   async createUser(@Body() body: CreateUserDto) {
-    return await this.userService.createUser(body);
+    return await this.createUserUseCase.executive(body);
   }
+
   @Get()
   async findAll() {
-    return await this.userService.findAll();
+    return await this.findAllUsersUseCase.executive();
   }
 
   @Get(':id')
   async findOne(@Param('id') id: string) {
-    return await this.userService.findOne(Number(id));
+    return await this.findUserByIdUseCase.executive(Number(id));
   }
 
   @Patch(':id')
   async updateUser(@Param('id') id: string, @Body() body: UpdateUserDto) {
-    return await this.userService.updateUser(Number(id), body);
+    return await this.updateUserUseCase.executive(Number(id), body);
   }
 
   @Delete(':id')
   async deleteUser(@Param('id') id: string) {
-    return await this.userService.deleteUser(Number(id));
+    return await this.deleteUserUseCase.executive(Number(id));
   }
 }

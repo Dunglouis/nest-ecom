@@ -1,4 +1,4 @@
 export type CreateUserRepositoryInput = {
-  email: string;
-  passwordHash: string;
-};
+    email: string;
+    passwordHash: string
+}

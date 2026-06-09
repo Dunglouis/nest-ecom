@@ -9,4 +9,12 @@ export class AppController {
   getHello(): string {
     return this.appService.getHello();
   }
+  @Get("testdb")
+  async testDb(){
+    const count = await this.appService.testDb()
+    return {
+      db: "ok",
+      userCount: count
+    }
+  }
 }
