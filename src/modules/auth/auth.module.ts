@@ -8,6 +8,7 @@ import { PasswordHasherStrategy } from './strategies/password-haser.strategy';
 import { JwtModule, JwtService } from '@nestjs/jwt';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { AuthTokenFactory } from './factories/auth-token.factory';
+import { SessionRepository } from '../sessions/repositories/session.repository';
 
 @Module({
   providers: [
@@ -15,6 +16,7 @@ import { AuthTokenFactory } from './factories/auth-token.factory';
     LoginUseCases,
     AuthTokenFactory,
     BcryptPasswordHasherStrategy,
+    SessionRepository,
     {
       provide: PasswordHasherStrategy,
       useClass: BcryptPasswordHasherStrategy,

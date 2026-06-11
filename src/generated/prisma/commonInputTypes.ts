@@ -132,6 +132,23 @@ export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedDateTimeFilter<$PrismaModel>
 }
 
+export type EnumsessionStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.sessionStatus | Prisma.EnumsessionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.sessionStatus[]
+  notIn?: $Enums.sessionStatus[]
+  not?: Prisma.NestedEnumsessionStatusFilter<$PrismaModel> | $Enums.sessionStatus
+}
+
+export type EnumsessionStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.sessionStatus | Prisma.EnumsessionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.sessionStatus[]
+  notIn?: $Enums.sessionStatus[]
+  not?: Prisma.NestedEnumsessionStatusWithAggregatesFilter<$PrismaModel> | $Enums.sessionStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumsessionStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumsessionStatusFilter<$PrismaModel>
+}
+
 export type NestedIntFilter<$PrismaModel = never> = {
   equals?: number | Prisma.IntFieldRefInput<$PrismaModel>
   in?: number[]
@@ -260,6 +277,23 @@ export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedDateTimeFilter<$PrismaModel>
   _max?: Prisma.NestedDateTimeFilter<$PrismaModel>
+}
+
+export type NestedEnumsessionStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.sessionStatus | Prisma.EnumsessionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.sessionStatus[]
+  notIn?: $Enums.sessionStatus[]
+  not?: Prisma.NestedEnumsessionStatusFilter<$PrismaModel> | $Enums.sessionStatus
+}
+
+export type NestedEnumsessionStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.sessionStatus | Prisma.EnumsessionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.sessionStatus[]
+  notIn?: $Enums.sessionStatus[]
+  not?: Prisma.NestedEnumsessionStatusWithAggregatesFilter<$PrismaModel> | $Enums.sessionStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumsessionStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumsessionStatusFilter<$PrismaModel>
 }
 
 
